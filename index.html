@@ -42,9 +42,20 @@
   .b-state{background:var(--state);color:var(--state-t);}
   .b-tbd{background:var(--tbd);color:var(--tbd-t);}
   .b-dead{background:#2B2B2B;color:#EEE;}
+  /* industry locator strip */
+  .locator{background:var(--card);border:1px solid var(--line);padding:18px 20px;margin:20px 0 30px;}
+  .loc-title{font-size:13px;letter-spacing:.2em;color:var(--ink2);font-weight:700;margin-bottom:12px;}
+  .loc-row{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;}
+  .loc-cell{flex:1 1 120px;border:1px solid var(--line);background:var(--paper);padding:10px 8px;text-align:center;font-size:13.5px;font-weight:600;color:var(--ink2);display:flex;flex-direction:column;justify-content:center;min-width:110px;}
+  .loc-arrow{display:flex;align-items:center;padding:0 6px;color:var(--ink2);font-size:16px;}
+  .loc-hero{background:var(--accent);color:#fff;border-color:var(--accent);font-size:15px;font-weight:800;}
+  .loc-hero span{display:block;font-size:11px;font-weight:600;letter-spacing:.2em;margin-top:3px;color:#CFE0F5;}
   /* value chain diagram */
   .chain{margin:26px 0;}
   .band{background:var(--card);border:1px solid var(--line);padding:16px 20px;margin-bottom:0;}
+  .band-hero{border:2px solid var(--accent);background:#F4F8FD;position:relative;}
+  .band-hero::before{content:"本图主角 · 数据赛道在这一层";position:absolute;top:-13px;left:16px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;letter-spacing:.15em;padding:2px 12px;}
+  .band-hero{margin-top:14px;padding-top:22px;}
   .band-title{font-size:13px;letter-spacing:.25em;color:var(--ink2);font-weight:700;margin-bottom:10px;}
   .band-title b{color:var(--ink);font-size:14px;letter-spacing:.1em;}
   .cells{display:flex;flex-wrap:wrap;gap:10px;}
@@ -117,21 +128,37 @@
 <section>
   <div class="secno">02</div>
   <h2>底图：上下游与利润池</h2>
-  <div class="lede">从上往下读：上游是供给源，中游是四类数据商（本图主角），下游是买方。右列红顶＝利润真实沉淀的环节。工具层横切在中下游之间，正在把训练环节商品化。</div>
+  <div class="lede">先定位、再看链。数据赛道处在算力和模型之间：它是前沿模型研发的直接上游耗材，体量只有算力预算的约 5%，却决定那 95% 的利用率。</div>
+
+  <div class="locator">
+    <div class="loc-title">数据赛道在 AI 产业链的位置</div>
+    <div class="loc-row">
+      <div class="loc-cell">芯片与算力</div>
+      <div class="loc-arrow">→</div>
+      <div class="loc-cell loc-hero">训练数据与环境<span>本图范围</span></div>
+      <div class="loc-arrow">→</div>
+      <div class="loc-cell">前沿模型研发</div>
+      <div class="loc-arrow">→</div>
+      <div class="loc-cell">应用与企业</div>
+    </div>
+    <div class="note">量级参照：OpenAI 2026 年研发算力约 190 亿美元，单家实验室外部数据支出约 10 亿美元量级——数据约为算力的 5%。Epoch 的判断是"没有多样化、高质量的环境和任务，向 RL 投入更多算力会浪费其中大部分"，这就是买方付费意愿的物理基础。</div>
+  </div>
+
+  <div class="lede">下面这张链从上往下读：上游供给源产出原料，中游数据商（蓝框，本图主角）把原料加工成训练信号，交付给下游买方；钱沿反方向逐层向上流。红色顶边的格子＝利润真实沉淀的环节。</div>
 
   <div class="chain">
     <div class="band">
-      <div class="band-title"><b>下游 · 买方</b>（钱的源头）</div>
+      <div class="band-title"><b>上游 · 供给源</b>（原料从哪来）</div>
       <div class="cells">
-        <div class="cell"><div class="cn">海外前沿实验室</div><div class="cd">挑剔度 Anthropic ≥ OpenAI ＞ GDM ＞ 其他（访谈口径）</div><div class="cp">单家外部数据支出约 10 亿美元每年量级；Anthropic 被报道一年在 RL 环境上讨论投入超 10 亿美元（2025-09）</div></div>
-        <div class="cell"><div class="cn">中国大模型公司</div><div class="cd">DeepSeek、字节 Seed、阿里 Qwen、月之暗面、智谱等</div><div class="cp">以蒸馏＋合成为主路线，外部专家数据采购预算无公开口径（待核）——中国映射成立与否的总闸门</div></div>
-        <div class="cell"><div class="cn">具身模型与本体公司</div><div class="cd">智元、银河通用、宇树、Figure 等</div><div class="cp">中国侧真实付费最旺的买方；真机数据市价 500 至 1000 元每小时（媒体口径）</div></div>
-        <div class="cell"><div class="cn">企业买方</div><div class="cd">AI 应用公司、金融法律医疗、运营型公司</div><div class="cp">单笔多在 100 万美元以下、随时被砍；是唯一可能长出续费收入的池子</div></div>
+        <div class="cell"><div class="cn">专家人力池</div><div class="cd">医生、律师、博士、资深工程师按小时接单</div><div class="cp">美国是成熟市场（Mercor 约 500 万面试过的专家）；中国缺这个商业化基础，是中美差距的根源之一</div></div>
+        <div class="cell profit"><div class="cn">清盘公司与企业档案</div><div class="cd">Slack、邮件、代码库、工作流记录</div><div class="cp">绑定代码提交的工单比孤立文档值钱；医疗金融有溢价（Forbes 2026-04）</div></div>
+        <div class="cell"><div class="cn">真机与遥操作</div><div class="cd">机器人真实交互轨迹、第一视角操作视频</div><div class="cp">全行业高质量真机交互数据仅约 50 万小时（行业口径，与厂商自报口径定义不同）</div></div>
+        <div class="cell"><div class="cn">开源数据集</div><div class="cd">AgiBot World、学术基准</div><div class="cp">本体厂商把真机数据当生态投资免费放出——独立数据商"纯卖数据"的压价力量</div></div>
       </div>
     </div>
-    <div class="arrowrow"><b>↑</b>　数据、环境、服务向上交付　｜　预算向下流动　<b>↓</b></div>
-    <div class="band">
-      <div class="band-title"><b>中游 · 四类数据商</b>（本图主角）</div>
+    <div class="arrowrow"><b>↓</b>　原料进入加工（专家工时、企业档案、真机轨迹）　｜　采购成本回流　<b>↑</b></div>
+    <div class="band band-hero">
+      <div class="band-title"><b>中游 · 四类数据商</b>（把原料加工成训练信号）</div>
       <div class="cells">
         <div class="cell"><div class="cn">专家数据（human data）</div><div class="cd">雇专家出考题、写标准答案</div><div class="cp">头部合计拿走实验室外部预算 60% 以上；毛利被专家分成锁死（take rate 约 35%），赚组织效率的钱</div></div>
         <div class="cell"><div class="cn">RL 环境</div><div class="cd">复刻仿真考场＋自动判分器</div><div class="cp">离研究前沿最近，但一锤子交付、半衰期约 6 个月、无复购；赚研究能力的钱</div></div>
@@ -144,14 +171,14 @@
         <div class="cell"><div class="cn">训练场与采集网络</div><div class="cd">具身数据的重资产产线</div><div class="cp">中国特有形态：64 座数采中心覆盖 27 城（亿欧口径 2026-04）；物理世界连"结果"都没有沉淀，只能先建产线</div></div>
       </div>
     </div>
-    <div class="arrowrow"><b>↑</b>　原料向上供给　<b>↑</b></div>
+    <div class="arrowrow"><b>↓</b>　训练信号交付（数据集、环境、rollout、驻场服务）　｜　预算流入　<b>↑</b></div>
     <div class="band">
-      <div class="band-title"><b>上游 · 供给源</b>（原料从哪来）</div>
+      <div class="band-title"><b>下游 · 买方</b>（钱的源头）</div>
       <div class="cells">
-        <div class="cell"><div class="cn">专家人力池</div><div class="cd">医生、律师、博士、资深工程师按小时接单</div><div class="cp">美国是成熟市场（Mercor 约 500 万面试过的专家）；中国缺这个商业化基础，是中美差距的根源之一</div></div>
-        <div class="cell profit"><div class="cn">清盘公司与企业档案</div><div class="cd">Slack、邮件、代码库、工作流记录</div><div class="cp">绑定代码提交的工单比孤立文档值钱；医疗金融有溢价（Forbes 2026-04）</div></div>
-        <div class="cell"><div class="cn">真机与遥操作</div><div class="cd">机器人真实交互轨迹、第一视角操作视频</div><div class="cp">全行业高质量真机交互数据仅约 50 万小时（行业口径，与厂商自报口径定义不同）</div></div>
-        <div class="cell"><div class="cn">开源数据集</div><div class="cd">AgiBot World、学术基准</div><div class="cp">本体厂商把真机数据当生态投资免费放出——独立数据商"纯卖数据"的压价力量</div></div>
+        <div class="cell"><div class="cn">海外前沿实验室</div><div class="cd">挑剔度 Anthropic ≥ OpenAI ＞ GDM ＞ 其他（访谈口径）</div><div class="cp">单家外部数据支出约 10 亿美元每年量级；Anthropic 被报道一年在 RL 环境上讨论投入超 10 亿美元（2025-09）</div></div>
+        <div class="cell"><div class="cn">中国大模型公司</div><div class="cd">DeepSeek、字节 Seed、阿里 Qwen、月之暗面、智谱等</div><div class="cp">以蒸馏＋合成为主路线，外部专家数据采购预算无公开口径（待核）——中国映射成立与否的总闸门</div></div>
+        <div class="cell"><div class="cn">具身模型与本体公司</div><div class="cd">智元、银河通用、宇树、Figure 等</div><div class="cp">中国侧真实付费最旺的买方；真机数据市价 500 至 1000 元每小时（媒体口径）</div></div>
+        <div class="cell"><div class="cn">企业买方</div><div class="cd">AI 应用公司、金融法律医疗、运营型公司</div><div class="cp">单笔多在 100 万美元以下、随时被砍；是唯一可能长出续费收入的池子</div></div>
       </div>
     </div>
     <div class="band rail" style="margin-top:12px;">
