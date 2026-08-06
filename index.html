@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 后训练数据供应链地图（中国 × 海外）20260806</title>
+<style>
+  :root{
+    --paper:#FAF8F3; --ink:#20242B; --ink2:#5A6070; --line:#E3DED3;
+    --accent:#1E4B8F; --accent2:#A6301F; --card:#FFFFFF;
+    --above:#DCE8F7; --above-t:#1E4B8F;
+    --below:#F5E0DB; --below-t:#A6301F;
+    --state:#E4E9E1; --state-t:#4A5D4E;
+    --tbd:#EFEBE0; --tbd-t:#8A7B4F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.85;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px 80px;}
+  header{padding:64px 0 36px;border-bottom:3px solid var(--ink);}
+  .kicker{font-size:13px;letter-spacing:.35em;color:var(--ink2);margin-bottom:14px;}
+  h1{font-family:"Songti SC","Noto Serif SC",serif;font-size:34px;font-weight:900;line-height:1.4;}
+  .sub{margin-top:14px;color:var(--ink2);font-size:14.5px;max-width:760px;}
+  .meta{margin-top:18px;font-size:13px;color:var(--ink2);}
+  section{margin-top:64px;}
+  .secno{font-family:Georgia,serif;font-size:15px;color:var(--accent);letter-spacing:.2em;margin-bottom:6px;}
+  h2{font-family:"Songti SC","Noto Serif SC",serif;font-size:25px;font-weight:800;margin-bottom:8px;border-bottom:1px solid var(--line);padding-bottom:12px;}
+  .lede{color:var(--ink2);font-size:15px;margin-bottom:22px;max-width:820px;}
+  h3{font-size:17.5px;font-weight:700;margin:30px 0 10px;}
+  p{margin-bottom:14px;max-width:860px;}
+  strong{font-weight:700;}
+  .premise{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);padding:20px 24px;margin:18px 0;}
+  .premise .pt{font-size:13px;letter-spacing:.2em;color:var(--accent);margin-bottom:6px;font-weight:700;}
+  table{width:100%;border-collapse:collapse;margin:16px 0 8px;font-size:14px;background:var(--card);}
+  th{background:var(--ink);color:#fff;text-align:left;padding:9px 12px;font-weight:600;white-space:nowrap;}
+  td{border:1px solid var(--line);padding:9px 12px;vertical-align:top;}
+  .tscroll{overflow-x:auto;}
+  .note{font-size:13px;color:var(--ink2);margin-top:6px;}
+  /* badges */
+  .b{display:inline-block;font-size:12px;padding:1px 9px;border-radius:3px;font-weight:600;white-space:nowrap;}
+  .b-above{background:var(--above);color:var(--above-t);}
+  .b-below{background:var(--below);color:var(--below-t);}
+  .b-state{background:var(--state);color:var(--state-t);}
+  .b-tbd{background:var(--tbd);color:var(--tbd-t);}
+  .b-dead{background:#2B2B2B;color:#EEE;}
+  /* value chain diagram */
+  .chain{margin:26px 0;}
+  .band{background:var(--card);border:1px solid var(--line);padding:16px 20px;margin-bottom:0;}
+  .band-title{font-size:13px;letter-spacing:.25em;color:var(--ink2);font-weight:700;margin-bottom:10px;}
+  .band-title b{color:var(--ink);font-size:14px;letter-spacing:.1em;}
+  .cells{display:flex;flex-wrap:wrap;gap:10px;}
+  .cell{flex:1 1 180px;border:1px solid var(--line);background:var(--paper);padding:10px 14px;font-size:13.5px;min-width:170px;}
+  .cell .cn{font-weight:700;font-size:14px;}
+  .cell .cd{color:var(--ink2);font-size:12.5px;margin-top:3px;line-height:1.6;}
+  .cell .cp{margin-top:6px;font-size:12.5px;line-height:1.7;}
+  .profit{border-top:3px solid var(--accent2);}
+  .profit .cn::after{content:" ●";color:var(--accent2);font-size:11px;}
+  .arrowrow{text-align:center;color:var(--ink2);font-size:13px;padding:8px 0;letter-spacing:.1em;}
+  .arrowrow b{font-size:17px;color:var(--ink);}
+  .rail{border-left:4px solid var(--accent);margin-top:10px;}
+  .legendline{font-size:12.5px;color:var(--ink2);margin-top:10px;}
+  .legendline .dot{color:var(--accent2);}
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:16px;}
+  .pcard{background:var(--card);border:1px solid var(--line);padding:16px 18px;}
+  .pcard .ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;}
+  .pcard .pn{font-weight:800;font-size:16px;}
+  .pcard .pl{font-size:12.5px;color:var(--ink2);}
+  .pcard .pd{font-size:13.5px;line-height:1.75;}
+  .pcard .pa{font-size:12.5px;color:var(--ink2);margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;}
+  /* roster filter */
+  .fbar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px;align-items:center;}
+  .fbtn{border:1px solid var(--line);background:var(--card);padding:4px 14px;font-size:13px;cursor:pointer;border-radius:3px;color:var(--ink);}
+  .fbtn.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .fsearch{border:1px solid var(--line);padding:5px 12px;font-size:13px;min-width:180px;border-radius:3px;background:var(--card);color:var(--ink);}
+  .fcount{font-size:12.5px;color:var(--ink2);margin-left:auto;}
+  #roster td:first-child{font-weight:700;white-space:nowrap;}
+  /* gap cards */
+  .gap{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent2);padding:18px 22px;margin:14px 0;}
+  .gap .gt{font-weight:800;font-size:16px;margin-bottom:6px;}
+  .gap .gv{font-size:13px;color:var(--ink2);border-top:1px dashed var(--line);margin-top:10px;padding-top:8px;}
+  .honest{background:#F3EFE6;border:1px solid var(--line);padding:20px 24px;margin-top:18px;}
+  .honest ul{margin:6px 0 0 20px;}
+  .honest li{margin-bottom:7px;font-size:14px;}
+  footer{margin-top:70px;border-top:3px solid var(--ink);padding-top:20px;font-size:12.5px;color:var(--ink2);}
+  footer ul{margin:8px 0 0 18px;}
+  footer li{margin-bottom:4px;}
+  ol.plain{margin:0 0 14px 22px;}
+  ol.plain li{margin-bottom:10px;max-width:840px;}
+  ul.plain{margin:0 0 14px 22px;}
+  ul.plain li{margin-bottom:8px;max-width:840px;}
+  @media (max-width:640px){ h1{font-size:26px;} .cells{flex-direction:column;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">INDUSTRY MAP · 行业地图</div>
+  <h1>AI 后训练数据供应链地图<br>中国 × 海外对照 · 上下游 · 水上水下</h1>
+  <div class="sub">前沿模型的能力靠训练信号喂出来。这张图回答四件事：钱从谁流向谁、利润沉淀在哪层、每个格子上站着谁（标注水上／水下）、当期比什么。海外侧作为估值锚与领先指标，中国侧是重点铺开的猎场。</div>
+  <div class="meta">编制 2026-08-06 ｜ 数字均标注口径与时间 ｜ 徽标含义：<span class="b b-above">水上</span> 高曝光或后期 ｜ <span class="b b-below">水下</span> 阶段早且低曝光 ｜ <span class="b b-state">国家队／实验室</span> ｜ <span class="b b-tbd">待核</span> 信息未经交叉验证</div>
+</header>
+
+<!-- 01 -->
+<section>
+  <div class="secno">01</div>
+  <h2>一句话物理</h2>
+  <div class="premise">
+    <div class="pt">这个行业的物理</div>
+    <p style="margin:0;"><strong>前沿实验室（和具身模型公司）付钱，买"模型下一代还不会的能力"对应的训练信号——考题、考场、判卷标准、以及人类真实工作的录像——钱最终流向组织专家的人、复刻软件的人、和握有独家过程数据的人。</strong></p>
+  </div>
+  <p>关键机制是<strong>蒸馏边界</strong>：蒸馏（拿强模型的输出当训练数据复制能力）只能复制已经存在的能力。已有模型会做的事，抄作业就够；还没有任何模型会做的事，无处可抄，只能买数据教。所以这门生意天然只存在于能力最前沿——客户集中不是缺陷，是定义；一个数据品类的存续期，约等于从交付到对应能力可被公开蒸馏的时间差（独家协议卖 4 到 5 倍价，买的就是能力独占期）。</p>
+  <p>阶段判断：海外处在<strong>落地期中段</strong>（头部收入 10 亿美元级、并购整合已启动）；中国通用数据处在<strong>结构性小市场＋国家队补位</strong>状态；中国具身数据处在<strong>叙事期转落地期</strong>（融资集中爆发、交付口径混乱）。一级市场情绪：海外对数据公司定价低于模型层与推理层；中国对具身数据情绪极热（2026 上半年具身赛道融资约 935 亿元人民币，媒体口径）。</p>
+</section>
+
+<!-- 02 -->
+<section>
+  <div class="secno">02</div>
+  <h2>底图：上下游与利润池</h2>
+  <div class="lede">从上往下读：上游是供给源，中游是四类数据商（本图主角），下游是买方。右列红顶＝利润真实沉淀的环节。工具层横切在中下游之间，正在把训练环节商品化。</div>
+
+  <div class="chain">
+    <div class="band">
+      <div class="band-title"><b>下游 · 买方</b>（钱的源头）</div>
+      <div class="cells">
+        <div class="cell"><div class="cn">海外前沿实验室</div><div class="cd">挑剔度 Anthropic ≥ OpenAI ＞ GDM ＞ 其他（访谈口径）</div><div class="cp">单家外部数据支出约 10 亿美元每年量级；Anthropic 被报道一年在 RL 环境上讨论投入超 10 亿美元（2025-09）</div></div>
+        <div class="cell"><div class="cn">中国大模型公司</div><div class="cd">DeepSeek、字节 Seed、阿里 Qwen、月之暗面、智谱等</div><div class="cp">以蒸馏＋合成为主路线，外部专家数据采购预算无公开口径（待核）——中国映射成立与否的总闸门</div></div>
+        <div class="cell"><div class="cn">具身模型与本体公司</div><div class="cd">智元、银河通用、宇树、Figure 等</div><div class="cp">中国侧真实付费最旺的买方；真机数据市价 500 至 1000 元每小时（媒体口径）</div></div>
+        <div class="cell"><div class="cn">企业买方</div><div class="cd">AI 应用公司、金融法律医疗、运营型公司</div><div class="cp">单笔多在 100 万美元以下、随时被砍；是唯一可能长出续费收入的池子</div></div>
+      </div>
+    </div>
+    <div class="arrowrow"><b>↑</b>　数据、环境、服务向上交付　｜　预算向下流动　<b>↓</b></div>
+    <div class="band">
+      <div class="band-title"><b>中游 · 四类数据商</b>（本图主角）</div>
+      <div class="cells">
+        <div class="cell"><div class="cn">专家数据（human data）</div><div class="cd">雇专家出考题、写标准答案</div><div class="cp">头部合计拿走实验室外部预算 60% 以上；毛利被专家分成锁死（take rate 约 35%），赚组织效率的钱</div></div>
+        <div class="cell"><div class="cn">RL 环境</div><div class="cd">复刻仿真考场＋自动判分器</div><div class="cp">离研究前沿最近，但一锤子交付、半衰期约 6 个月、无复购；赚研究能力的钱</div></div>
+        <div class="cell"><div class="cn">RLaaS ／企业后训练</div><div class="cd">把后训练整套搬进企业</div><div class="cp">咨询是本体（约九成工时做外包工程）；唯一不依赖实验室的一支</div></div>
+        <div class="cell profit"><div class="cn">真实世界数据</div><div class="cd">买断真实工作的完整过程记录</div><div class="cp">非独家合同做一次卖多次，唯一有资产属性的一类；赚数据权利的钱</div></div>
+      </div>
+      <div class="cells" style="margin-top:10px;">
+        <div class="cell profit"><div class="cn">质检 · 评测 · 验证器</div><div class="cd">判断"这批数据合不合格"</div><div class="cp">Handshake 真金白银收购 Cleanlab；Epoch 访谈称扩产时保质是第一大瓶颈——被验证的价值点，天然是软件毛利</div></div>
+        <div class="cell"><div class="cn">仿真与合成管线</div><div class="cd">规模化生产环境与轨迹</div><div class="cp">头部环境公司解产能约束的共同赌注（Fleet、Patronus、光轮、群核）</div></div>
+        <div class="cell"><div class="cn">训练场与采集网络</div><div class="cd">具身数据的重资产产线</div><div class="cp">中国特有形态：64 座数采中心覆盖 27 城（亿欧口径 2026-04）；物理世界连"结果"都没有沉淀，只能先建产线</div></div>
+      </div>
+    </div>
+    <div class="arrowrow"><b>↑</b>　原料向上供给　<b>↑</b></div>
+    <div class="band">
+      <div class="band-title"><b>上游 · 供给源</b>（原料从哪来）</div>
+      <div class="cells">
+        <div class="cell"><div class="cn">专家人力池</div><div class="cd">医生、律师、博士、资深工程师按小时接单</div><div class="cp">美国是成熟市场（Mercor 约 500 万面试过的专家）；中国缺这个商业化基础，是中美差距的根源之一</div></div>
+        <div class="cell profit"><div class="cn">清盘公司与企业档案</div><div class="cd">Slack、邮件、代码库、工作流记录</div><div class="cp">绑定代码提交的工单比孤立文档值钱；医疗金融有溢价（Forbes 2026-04）</div></div>
+        <div class="cell"><div class="cn">真机与遥操作</div><div class="cd">机器人真实交互轨迹、第一视角操作视频</div><div class="cp">全行业高质量真机交互数据仅约 50 万小时（行业口径，与厂商自报口径定义不同）</div></div>
+        <div class="cell"><div class="cn">开源数据集</div><div class="cd">AgiBot World、学术基准</div><div class="cp">本体厂商把真机数据当生态投资免费放出——独立数据商"纯卖数据"的压价力量</div></div>
+      </div>
+    </div>
+    <div class="band rail" style="margin-top:12px;">
+      <div class="band-title"><b>横切 · 工具层</b>（正在把训练环节商品化，压低所有中游的技术溢价）</div>
+      <div class="cells">
+        <div class="cell"><div class="cn">海外</div><div class="cp">Tinker（Thinking Machines，私测中）、Prime Intellect、CGFT；开源接口收敛：Harbor、BrowserGym、OpenEnv</div></div>
+        <div class="cell"><div class="cn">中国</div><div class="cp">硅基流动（推理与微调平台）、无问芯穹（异构算力＋MaaS，融资超 7 亿元，2026-05 媒体）</div></div>
+      </div>
+    </div>
+    <div class="legendline"><span class="dot">●</span> 红顶格＝利润真实沉淀处。注意利润分布不等于收入分布：专家数据收入盘子最大但毛利被分成锁死；利润更可能沉淀在数据权利（真实世界数据）和质检验证（软件属性）两格。</div>
+  </div>
+
+  <h3>三种钱：判断任何一家数据公司的第一步</h3>
+  <div class="tscroll"><table>
+    <tr><th>赚哪种钱</th><th>机制</th><th>毛利与产能</th><th>估值锚</th><th>代表</th></tr>
+    <tr><td>人力套利</td><td>组织专家按小时转卖，赚组织效率差价</td><td>毛利被分成结构锁死；产能随人数线性</td><td>人力外包，不是软件</td><td>Mercor、Scale、海天瑞声</td></tr>
+    <tr><td>研究能力</td><td>知道模型缺什么、题怎么出、判分怎么防钻空子</td><td>毛利可以很高；产能受团队约束，人走价值散</td><td>精品咨询</td><td>Mechanize、Patronus、Surge</td></tr>
+    <tr><td>数据权利</td><td>独家握有别人拿不到的过程数据，做一次卖多次</td><td>唯一有资产属性；受合同与合规约束</td><td>数据资产</td><td>Sunset、Turing（企业代码库）、帕西尼（触觉）</td></tr>
+  </table></div>
+  <div class="note">三种钱混着报一个 run rate 是这个赛道最常见的估值包装。看任何一家先问：收入里三种钱各占多少。</div>
+</section>
+
+<!-- 03 -->
+<section>
+  <div class="secno">03</div>
+  <h2>海外对照层：估值锚与死亡档案</h2>
+  <div class="lede">海外侧给两样东西：每一格的估值参照系，和这个赛道已经发生过的两次死亡——它们定义了中国玩家同样要面对的风险结构。</div>
+
+  <h3>四个细分的头部与锚点</h3>
+  <div class="tscroll"><table>
+    <tr><th>细分</th><th>公司</th><th>收入锚</th><th>估值锚</th><th>一行速写</th></tr>
+    <tr><td rowspan="7">专家数据</td><td>Surge AI</td><td>约 30 亿美元年化（2026 中，媒体）</td><td>约 250 亿美元（媒体）</td><td>自举盈利的隐形龙头，约 130 名全职对约 5 万承包专家</td></tr>
+    <tr><td>Mercor</td><td>20 亿美元毛口径年化（2026-06，媒体）；净口径约 6 至 8 亿（推算）</td><td>谈判约 200 亿美元</td><td>AI 面试起家的专家市场；90% 以上收入来自模型公司</td></tr>
+    <tr><td>Scale AI</td><td>约 15 亿美元年化（媒体）</td><td>290 亿美元（Meta 交易价，已失参考）</td><td>Meta 持股 49% 后头部客户集体撤离</td></tr>
+    <tr><td>Handshake AI</td><td>口径分歧：约 3 亿至 10 亿美元（媒体 对 访谈）</td><td>33 亿美元（2022）</td><td>校招网络转型；收购 Cleanlab、Taro 补质检</td></tr>
+    <tr><td>Turing</td><td>ARR 超 3 亿美元，已盈利（2026-03，媒体）</td><td>22 亿美元（E 轮）</td><td>工程师外包转型；正收购企业代码库做训练语料</td></tr>
+    <tr><td>micro1</td><td>3 亿美元年化（2026-04，媒体）</td><td>5 亿美元（2025-09）</td><td>新兴专家市场，收入已超上轮估值一半</td></tr>
+    <tr><td>AfterQuery</td><td>未披露</td><td>3 亿美元（A 轮，媒体）</td><td>近 10 万验证专业人士的推理数据集</td></tr>
+    <tr><td rowspan="3">RL 环境</td><td>Fleet</td><td>6000 万美元年化（2026-04，媒体）</td><td>约 7.5 亿美元（谈判中）</td><td>贴身服务 DeepMind 起家；半年 50 倍增长</td></tr>
+    <tr><td>Mechanize ／ Matrices</td><td>未披露</td><td>未披露</td><td>coding 研究型小团队 ／ computer use 环境</td></tr>
+    <tr><td>Patronus ／ Irregular</td><td>未披露</td><td>未披露</td><td>金融医疗评测与程序化生成 ／ 网络安全环境（零日漏洞是持续流，天然抵消无复购缺陷）</td></tr>
+    <tr><td rowspan="2">RLaaS</td><td>Applied Compute</td><td>未披露</td><td>13 亿美元（2026-01 谈判，媒体）</td><td>前 OpenAI 团队旗手；三个月估值 5 亿到 13 亿</td></tr>
+    <tr><td>Trajectory 等</td><td>未披露</td><td>未披露</td><td>自助平台路线，客户含 Harvey、Clay</td></tr>
+    <tr><td rowspan="2">真实世界数据</td><td>Sunset ／ Protege ／ SF Data</td><td>单笔数十万美元级（Forbes 2026-04）</td><td>早期</td><td>清盘公司数据买断与企业档案加工</td></tr>
+    <tr><td>共建模式</td><td>—</td><td>—</td><td>Benchling 与 Anthropic 生物工作流合作；OpenAI 与 Shopify、Stripe 集成（媒体）</td></tr>
+  </table></div>
+  <div class="note">总盘参照：每年流向训练数据供应商约 100 亿美元，前三家占约四分之三（媒体口径）；对照 OpenAI 2026 年研发算力约 190 亿美元——外部数据约等于算力的 5%，是"决定算力利用率的从属预算"。</div>
+
+  <h3>死亡档案：两代龙头，同一种死法</h3>
+  <div class="grid">
+    <div class="pcard"><div class="ph"><span class="pn">Appen（第一代）</span><span class="b b-dead">已崩塌</span></div>
+      <div class="pd">上一代众包标注全球龙头，澳交所上市。2023 年收入 2.73 亿美元，Google 一单 8280 万美元占约三分之一；2024 年 1 月被零预警终止合同，公告自认"事先毫不知情"，当日股价跌约四成。</div>
+      <div class="pa">死因：客户集中＋品类轮换没跟上（产能建在众包评分上，需求已转向专家数据与 RLHF）。</div></div>
+    <div class="pcard"><div class="ph"><span class="pn">Scale AI（第二代）</span><span class="b b-dead">进行中</span></div>
+      <div class="pd">这一代最大玩家。2025 年 6 月 Meta 取得 49% 股权后，Google、OpenAI、Microsoft、xAI 几乎同时撤离——没有实验室愿意把未发布模型的数据交给竞争对手半控股的供应商。</div>
+      <div class="pa">死因：股权中立性失守，且不可逆。推论：被前沿实验室收购不是好退出，是对剩余客户基础的清算。</div></div>
+  </div>
+  <div class="note">两个机制——品类轮换与客户集中——今天对每家在营公司同样有效，包括中国玩家。正确的评估对象是"当前品类地位＋对下一波需求的迁移速度"，不是当前收入。</div>
+</section>
+
+<!-- 04 -->
+<section>
+  <div class="secno">04</div>
+  <h2>中国玩家分层（重点铺开）</h2>
+  <div class="lede">中国不是美国的时间差版本，是结构分叉版本：美国在争数字世界的过程数据（Slack、代码库、浏览器轨迹），中国在争物理世界的过程数据（真机轨迹、第一视角视频）。通用数据小两个数量级，具身数据在爆发，评测质检与真实世界数据两层接近空白。</div>
+
+  <h3>通用 LLM 数据：结构性小市场＋国家队补位＋一个新对赌者</h3>
+  <p>市场量级（研报口径，仅作参考）：2025 年中国 AI 训练数据服务市场约 327.6 亿元人民币、2026 年预计 419.6 亿元，前五家市占率走向 70%。但头部上市公司的收入说明真实盘子：海天瑞声 2025 年收入 3.77 亿元（同比增长 59%，年报），对照 Surge 约 30 亿美元年化——差接近两个数量级。三条结构性原因：中国实验室外部预算小且倾向自建；缺少专家按小时接单的人力市场基础；最关键的一条——中国模型以蒸馏加合成为主路线，天然不是昂贵专家数据的买方。</p>
+  <div class="grid">
+    <div class="pcard"><div class="ph"><span class="pn">海天瑞声</span><span class="b b-above">水上</span></div>
+      <div class="pd">A 股训练数据代表（688787）。内部品类轮换与美国同构：2025 年 CV 业务增长 217.7%、智能语音下降 8.7%——旧标注在萎缩、多模态在扩张。</div>
+      <div class="pa">2025 收入 3.77 亿元＋59%，归母净利 0.14 亿元（年报）。</div></div>
+    <div class="pcard"><div class="ph"><span class="pn">数据堂</span><span class="b b-above">水上</span></div>
+      <div class="pd">全栈式数据服务商（新三板 831428），多模态数据资产＋自动化标注；北交所上市进程推进中（媒体）。</div>
+      <div class="pa">与海天瑞声、云测数据同列研报口径的头部集中化受益者。</div></div>
+    <div class="pcard"><div class="ph"><span class="pn">智能知识（一面千识）</span><span class="b b-below">水下</span></div>
+      <div class="pd">中国第一家明确对标 Mercor 机制的公司：AI 面试引擎＋专家网络双平台，公开命题是"中国大模型不应长期依赖蒸馏数据"。品类覆盖 Coding、企业办公、Agentic Tool Use，探索 AI4Math、AutoResearch。自报日均数百场 AI 面试、累计数万注册专家。</div>
+      <div class="pa">种子轮五源、奇绩创坛；天使轮锦秋、耀途（2026-06，金额未披露）。它是对"中国没有这个市场"判断的直接对赌，观察闸门＝12 个月内能否拿到头部实验室付费订单。</div></div>
+    <div class="pcard"><div class="ph"><span class="pn">整数智能</span><span class="b b-below">水下</span></div>
+      <div class="pd">杭州，数据工程平台＋RLHF 标注工具，积累数学、编程等领域专家资源，走全球化交付路线——出海卖给海外买家，绕开中国付费意愿问题的一条路径。</div>
+      <div class="pa">A 轮数千万元（媒体）。验证点：海外收入占比。</div></div>
+    <div class="pcard"><div class="ph"><span class="pn">库帕思</span><span class="b b-state">国家队</span></div>
+      <div class="pd">全国第一家语料公司（2024-03，上海联和信投牵头组建）。WAIC 2026 发起达·高计划：面向千行百业征集"带环境、带任务、带评价标准、带黄金答案"的专业难题——实质是国家队形态的 RL 环境与专家数据采集。</div>
+      <div class="pa">中国对专家数据缺口的回答是国家队平台而非市场化公司，这本身是中美结构差异的注脚。</div></div>
+    <div class="pcard"><div class="ph"><span class="pn">星尘数据</span><span class="b b-tbd">待核</span></div>
+      <div class="pd">早年以算法辅助标注见知于业内，当前经营状态与大模型业务转型情况未能从公开源确认。</div>
+      <div class="pa">现状待核，暂不作判断。</div></div>
+  </div>
+
+  <h3>具身与物理数据：中国真正跑出来的一支</h3>
+  <p>2026 年上半年中国具身智能赛道融资约 935 亿元人民币、约为去年同期五倍（媒体口径）；独立数据服务层的钱高度集中——15 家有融资记录的具身数据商中，光轮一家占约七成。物理世界没有 GitHub，连"结果"都没有沉淀，所以这一支的形态是先建产线（64 座训练场）再谈数据。</p>
+  <div class="grid">
+    <div class="pcard"><div class="ph"><span class="pn">光轮智能</span><span class="b b-above">水上</span></div>
+      <div class="pd">具身数据独角兽，合成＋真实混合管线；开源物理引擎 Newton 核心指导委员（与 NVIDIA、Google DeepMind 同列）。头部位置已被产业方与大钱占住。</div>
+      <div class="pa">估值超 20 亿美元（蚂蚁领投，2026-05 媒体）；自报累计交付超 150 万小时人类数据、一季度新增订单 5.5 亿元（自报未审计）。</div></div>
+    <div class="pcard"><div class="ph"><span class="pn">群核科技（SpatialVerse）</span><span class="b b-above">水上</span></div>
+      <div class="pd">空间智能训练平台：3DGS 实景重建＋AI 三维生成，把 15 年沉淀的 5 亿个 3D 场景变成可训练资产；三篇论文入选 ECCV 2026，与 NVIDIA、Adobe、Apple 共建 SPEAR 仿真平台。</div>
+      <div class="pa">港股上市；合作方含字节、智元、银河通用、禾赛（媒体）。中国仿真数据层的"卖水人"位。</div></div>
+    <div class="pcard"><div class="ph"><span class="pn">帕西尼</span><span class="b b-above">水上</span></div>
+      <div class="pd">触觉传感器公司长出数据生意：自研触觉芯片年消耗量近 100 万颗，全模态触觉数据已被头部具身模型公司与互联网大厂采购——单一新模态数据能长成规模生意的中国实证。</div>
+      <div class="pa">2026-08-03 再融 10 亿元战略轮，累计 35 亿元，全球触觉感知融资纪录（媒体）。验证点：数据收入占比与复购结构。</div></div>
+    <div class="pcard"><div class="ph"><span class="pn">国地中心（北京）</span><span class="b b-state">国家队</span></div>
+      <div class="pd">国家级数据工厂：数据采集覆盖 6 类本体 7 大场景、日产 10TB，百万量级数据集将向行业开源；启动千台机器人真实场景采集计划；2026-07 与华为共建全国首个具身智能实训场样板点。</div>
+      <div class="pa">国家队开源＝独立数据商的又一重压价力量。</div></div>
+    <div class="pcard"><div class="ph"><span class="pn">智元（AgiBot World）</span><span class="b b-above">水上</span></div>
+      <div class="pd">本体厂商开源真机数据集：2026 年 4 月起分五期开源，全部采自真实场景、经 DaaS 工业质检流水线校验——注意它为开源数据配了工业质检，说明质检是真实工序而非概念。</div>
+      <div class="pa">开源压价之下，独立数据商可防守的位置是质检、评测和基础设施，不是数据本身。</div></div>
+    <div class="pcard"><div class="ph"><span class="pn">具身数采训练场（64 座）</span><span class="b b-below">水下</span></div>
+      <div class="pd">覆盖 27 城的重资产采集网络（亿欧口径 2026-04），多数运营方无公开信息——独立运营方名单是这张图上最值得挖的水下猎场之一。</div>
+      <div class="pa">口径提醒：全行业高质量真机交互数据仅约 50 万小时（行业口径）与光轮自报 150 万小时（人类视频数据）定义不同，引用必须分开。</div></div>
+    <div class="pcard"><div class="ph"><span class="pn">他山科技</span><span class="b b-tbd">待核</span></div>
+      <div class="pd">媒体称其为 NVIDIA Isaac Sim 全球首家触觉仿真合作伙伴，占据"触觉数据—仿真训练—模型迭代"闭环生态位。</div>
+      <div class="pa">单一媒体源，合作细节与业务规模待核。</div></div>
+  </div>
+
+  <h3>评测质检层与 RL 环境层：两块空白</h3>
+  <div class="grid">
+    <div class="pcard"><div class="ph"><span class="pn">司南 OpenCompass ／ FlagEval</span><span class="b b-state">实验室</span></div>
+      <div class="pd">中国评测层由实验室开源主导：司南（上海 AI 实验室）已从大模型评测扩展到具身智能等五域；FlagEval 出自智源。没有商业化独立玩家。</div>
+      <div class="pa">对照海外：Handshake 收购 Cleanlab、Epoch 称质检是第一大瓶颈——那边质检是被收购验证的价值点，这边还是公共品。</div></div>
+    <div class="pcard"><div class="ph"><span class="pn">RL 环境商业玩家</span><span class="b b-below">空白</span></div>
+      <div class="pd">公开检索未见中国市场化 RL 环境公司。最接近的形态是库帕思达·高计划（国家队征集）和各实验室自建。是"真空白"还是"没曝光"，需要现场验证。</div>
+      <div class="pa">参照 Fleet 半年 50 倍的增长曲线，这一格若有人占住，弹性是全图最大的之一——但买方付费意愿先要过闸（见记分牌）。</div></div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section>
+  <div class="secno">05</div>
+  <h2>玩家总表（可筛选）</h2>
+  <div class="lede">全部玩家平铺，按地区、环节、状态筛选。速写一行写不下的公司，说明还没看懂——欢迎指出。</div>
+  <div class="fbar">
+    <button class="fbtn on" data-f="all">全部</button>
+    <button class="fbtn" data-f="中国">中国</button>
+    <button class="fbtn" data-f="海外">海外</button>
+    <button class="fbtn" data-f="专家数据">专家数据</button>
+    <button class="fbtn" data-f="RL环境">RL 环境</button>
+    <button class="fbtn" data-f="RLaaS">RLaaS</button>
+    <button class="fbtn" data-f="真实世界">真实世界</button>
+    <button class="fbtn" data-f="具身">具身</button>
+    <button class="fbtn" data-f="评测">评测质检</button>
+    <button class="fbtn" data-f="工具层">工具层</button>
+    <button class="fbtn" data-f="水下">只看水下</button>
+    <input class="fsearch" id="q" type="text" placeholder="搜公司名或关键词">
+    <span class="fcount" id="cnt"></span>
+  </div>
+  <div class="tscroll"><table id="roster">
+    <thead><tr><th>公司</th><th>地区</th><th>环节</th><th>状态</th><th>速写</th><th>锚点数据</th></tr></thead>
+    <tbody>
+      <tr data-tags="海外 专家数据 水上"><td>Surge AI</td><td>海外</td><td>专家数据</td><td><span class="b b-above">水上</span></td><td>自举盈利的专家标注龙头，约 12 家前沿实验室客户</td><td>约 30 亿美元年化·约 250 亿美元估值（2026 中，媒体）</td></tr>
+      <tr data-tags="海外 专家数据 水上"><td>Mercor</td><td>海外</td><td>专家数据</td><td><span class="b b-above">水上</span></td><td>AI 面试起家的专家市场，take rate 约 35%，90% 以上收入来自模型公司</td><td>20 亿美元毛口径年化·谈判约 200 亿美元（2026-06/07，媒体）</td></tr>
+      <tr data-tags="海外 专家数据 水上"><td>Scale AI</td><td>海外</td><td>专家数据</td><td><span class="b b-above">水上</span></td><td>上代平台龙头，Meta 持股 49% 后中立性失守、客户流失</td><td>约 15 亿美元年化（媒体）</td></tr>
+      <tr data-tags="海外 专家数据 水上"><td>Handshake AI</td><td>海外</td><td>专家数据</td><td><span class="b b-above">水上</span></td><td>校招网络转型，收购 Cleanlab、Taro 补质检</td><td>收入口径分歧约 3 至 10 亿美元；估值 33 亿美元（2022）</td></tr>
+      <tr data-tags="海外 专家数据 真实世界 水上"><td>Turing</td><td>海外</td><td>专家数据／真实世界</td><td><span class="b b-above">水上</span></td><td>工程师外包转型，收购企业代码库做训练语料，已盈利</td><td>ARR 超 3 亿美元·22 亿美元估值（2026，媒体）</td></tr>
+      <tr data-tags="海外 专家数据 水上"><td>micro1</td><td>海外</td><td>专家数据</td><td><span class="b b-above">水上</span></td><td>新兴专家市场，收入增速远超估值更新</td><td>3 亿美元年化（2026-04）·5 亿美元估值（2025-09）</td></tr>
+      <tr data-tags="海外 专家数据 水下"><td>AfterQuery</td><td>海外</td><td>专家数据</td><td><span class="b b-below">水下</span></td><td>近 10 万验证专业人士的推理数据集</td><td>A 轮 3000 万美元·3 亿美元估值（媒体）</td></tr>
+      <tr data-tags="海外 RL环境 水上"><td>Fleet</td><td>海外</td><td>RL 环境</td><td><span class="b b-above">水上</span></td><td>企业软件仿真环境头部，贴身服务 DeepMind 起家，半年 50 倍</td><td>6000 万美元年化（2026-04）·约 7.5 亿美元估值谈判中</td></tr>
+      <tr data-tags="海外 RL环境 水下"><td>Mechanize</td><td>海外</td><td>RL 环境</td><td><span class="b b-below">水下</span></td><td>Epoch AI 出身，coding 方向研究型高毛利小团队</td><td>未披露</td></tr>
+      <tr data-tags="海外 RL环境 水下"><td>Matrices</td><td>海外</td><td>RL 环境</td><td><span class="b b-below">水下</span></td><td>computer use 环境口碑玩家</td><td>未披露</td></tr>
+      <tr data-tags="海外 RL环境 评测 水下"><td>Patronus</td><td>海外</td><td>RL 环境／评测</td><td><span class="b b-below">水下</span></td><td>金融医疗评测，程序化生成环境的领先探索者</td><td>未披露</td></tr>
+      <tr data-tags="海外 RL环境 水下"><td>Irregular</td><td>海外</td><td>RL 环境</td><td><span class="b b-below">水下</span></td><td>网络安全评测与环境；零日漏洞是持续流，抵消无复购缺陷</td><td>未披露</td></tr>
+      <tr data-tags="海外 RLaaS 水上"><td>Applied Compute</td><td>海外</td><td>RLaaS</td><td><span class="b b-above">水上</span></td><td>前 OpenAI 团队的企业驻场后训练旗手</td><td>13 亿美元估值谈判·累计融资 1.6 亿美元（2026-01，媒体）</td></tr>
+      <tr data-tags="海外 RLaaS 水下"><td>Trajectory</td><td>海外</td><td>RLaaS</td><td><span class="b b-below">水下</span></td><td>自助平台路线，客户含 Harvey、Clay</td><td>未披露</td></tr>
+      <tr data-tags="海外 工具层 水上"><td>Tinker（Thinking Machines）</td><td>海外</td><td>工具层</td><td><span class="b b-above">水上</span></td><td>分布式微调 API，RLaaS 品类的潜在整合者</td><td>私有测试中，早期免费</td></tr>
+      <tr data-tags="海外 工具层 水下"><td>Prime Intellect</td><td>海外</td><td>工具层</td><td><span class="b b-below">水下</span></td><td>后训练与分布式训练工具，有算力资源与人才口碑</td><td>未披露</td></tr>
+      <tr data-tags="海外 真实世界 水下"><td>Sunset</td><td>海外</td><td>真实世界数据</td><td><span class="b b-below">水下</span></td><td>清盘公司数据买断转售，按数据丰富度定价</td><td>单笔数十万美元级（Forbes 2026-04）</td></tr>
+      <tr data-tags="海外 真实世界 水下"><td>Protege ／ SF Data</td><td>海外</td><td>真实世界数据</td><td><span class="b b-below">水下</span></td><td>企业工作流数据加工成可训练格式</td><td>未披露</td></tr>
+      <tr data-tags="海外 专家数据"><td>Appen</td><td>海外</td><td>死亡档案</td><td><span class="b b-dead">已崩塌</span></td><td>上代众包标注龙头，单一客户断供后崩塌</td><td>2023 收入 2.73 亿美元；2024-01 被 Google 终止</td></tr>
+      <tr data-tags="中国 专家数据 通用 水上"><td>海天瑞声</td><td>中国</td><td>通用数据</td><td><span class="b b-above">水上</span></td><td>A 股训练数据代表；语音萎缩、CV 与应用服务扩张</td><td>2025 收入 3.77 亿元＋59%（年报）</td></tr>
+      <tr data-tags="中国 专家数据 通用 水上"><td>数据堂</td><td>中国</td><td>通用数据</td><td><span class="b b-above">水上</span></td><td>全栈数据服务，北交所上市推进中</td><td>新三板 831428</td></tr>
+      <tr data-tags="中国 专家数据 通用 水上"><td>云测数据</td><td>中国</td><td>通用数据</td><td><span class="b b-above">水上</span></td><td>头部交付商之一（研报口径前五集中化受益者）</td><td>未披露</td></tr>
+      <tr data-tags="中国 专家数据 水下"><td>智能知识（一面千识）</td><td>中国</td><td>专家数据</td><td><span class="b b-below">水下</span></td><td>中国版 Mercor 机制：AI 面试＋专家网络，反蒸馏命题</td><td>种子五源、奇绩；天使锦秋、耀途（2026-06）</td></tr>
+      <tr data-tags="中国 专家数据 水下"><td>整数智能</td><td>中国</td><td>通用／专家数据</td><td><span class="b b-below">水下</span></td><td>RLHF 工具＋数学编程专家资源，全球化交付路线</td><td>A 轮数千万元（媒体）</td></tr>
+      <tr data-tags="中国 通用 专家数据 待核"><td>星尘数据</td><td>中国</td><td>通用数据</td><td><span class="b b-tbd">待核</span></td><td>算法辅助标注早期玩家，现状未能从公开源确认</td><td>—</td></tr>
+      <tr data-tags="中国 通用 国家队"><td>库帕思</td><td>中国</td><td>国家队语料</td><td><span class="b b-state">国家队</span></td><td>全国首个语料公司；达·高计划＝国家队形态的环境与专家数据征集</td><td>上海联和信投牵头（2024-03）</td></tr>
+      <tr data-tags="中国 具身 水上"><td>光轮智能</td><td>中国</td><td>具身数据</td><td><span class="b b-above">水上</span></td><td>具身数据独角兽，合成＋真实混合管线，Newton 指导委员</td><td>估值超 20 亿美元（2026-05）；Q1 新增订单 5.5 亿元（自报）</td></tr>
+      <tr data-tags="中国 具身 水上"><td>群核科技（SpatialVerse）</td><td>中国</td><td>具身仿真数据</td><td><span class="b b-above">水上</span></td><td>空间智能训练平台，5 亿 3D 场景资产；合作字节、智元、银河通用</td><td>港股上市</td></tr>
+      <tr data-tags="中国 具身 水上"><td>帕西尼</td><td>中国</td><td>触觉数据</td><td><span class="b b-above">水上</span></td><td>触觉传感器长出数据生意，数据被头部具身模型公司采购</td><td>2026-08 再融 10 亿元，累计 35 亿元（媒体）</td></tr>
+      <tr data-tags="中国 具身 待核"><td>他山科技</td><td>中国</td><td>触觉仿真</td><td><span class="b b-tbd">待核</span></td><td>称 NVIDIA Isaac Sim 首家触觉仿真伙伴</td><td>单一媒体源待核</td></tr>
+      <tr data-tags="中国 具身 国家队"><td>国地中心（北京）</td><td>中国</td><td>训练场／数据工厂</td><td><span class="b b-state">国家队</span></td><td>百万量级数据工厂、日产 10TB、千台机器人采集计划</td><td>2026-07 与华为共建首个实训场样板点</td></tr>
+      <tr data-tags="中国 具身 水上"><td>智元（AgiBot World）</td><td>中国</td><td>开源数据集</td><td><span class="b b-above">水上</span></td><td>本体厂商开源真机数据＋DaaS 工业质检流水线</td><td>2026-04 起分五期开源</td></tr>
+      <tr data-tags="中国 具身 水下"><td>具身数采训练场（64 座）</td><td>中国</td><td>训练场</td><td><span class="b b-below">水下</span></td><td>覆盖 27 城的重资产采集网络，独立运营方名单待挖</td><td>亿欧口径（2026-04）</td></tr>
+      <tr data-tags="中国 评测 实验室"><td>司南 OpenCompass</td><td>中国</td><td>评测</td><td><span class="b b-state">实验室</span></td><td>上海 AI 实验室评测体系，已扩具身等五域</td><td>开源</td></tr>
+      <tr data-tags="中国 评测 实验室"><td>FlagEval</td><td>中国</td><td>评测</td><td><span class="b b-state">实验室</span></td><td>智源评测体系</td><td>开源</td></tr>
+      <tr data-tags="中国 工具层 水上"><td>硅基流动</td><td>中国</td><td>工具层</td><td><span class="b b-above">水上</span></td><td>推理与微调平台（Fireworks 的中国镜像位）</td><td>未核撑数</td></tr>
+      <tr data-tags="中国 工具层 水上"><td>无问芯穹</td><td>中国</td><td>工具层</td><td><span class="b b-above">水上</span></td><td>异构算力＋MaaS，token 日调用量半年增 20 倍</td><td>融资超 7 亿元（2026-05，媒体）</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 06 -->
+<section>
+  <div class="secno">06</div>
+  <h2>记分牌：当期比什么</h2>
+  <div class="lede">五个当期决定胜负的变量。看这个赛道的任何新标的，先拿这五个问题问它。</div>
+  <div class="tscroll"><table>
+    <tr><th>争夺点</th><th>当前读数</th><th>各方的赌注</th><th>读数变化意味着什么</th></tr>
+    <tr><td>内部化 对 外采份额</td><td>Epoch 访谈称实验室内部化"大幅增加"（省利润、保密优先级、直掌专业知识）</td><td>供应商赌"组织上万专家是实验室不想碰的脏活"；实验室赌自建环境框架＋直接买原始轨迹</td><td>内部化快于总量增速＝所有供应商可获取市场收缩，赛道 beta 转向</td></tr>
+    <tr><td>真实世界数据的采集权</td><td>美国：清盘数据单笔数十万美元、Turing 收企业代码库；中国：64 座训练场＋本体自采</td><td>美国赌数字工作流档案，中国赌物理世界产线</td><td>谁锁定独家供给源，谁把先发优势变成唯一有资产属性的护城河</td></tr>
+    <tr><td>质检与验证标准</td><td>Handshake 收 Cleanlab；Epoch 称扩产保质是第一瓶颈；智元为开源数据配工业质检</td><td>头部数据商赌内化质检；独立质检工具在海外被收购、在中国尚无人做</td><td>质检标准的制定者拿走软件毛利，且天然中立</td></tr>
+    <tr><td>独家权利定价</td><td>独家协议为非独家 4 至 5 倍价（Epoch 口径）</td><td>买方买能力独占期；卖方在独家溢价与复卖规模之间取舍</td><td>独家占比上升＝买方更信"数据品类死于蒸馏"，品类半衰期在缩短</td></tr>
+    <tr><td>中国实验室付费意愿</td><td>无公开口径；现成观察对象＝智能知识能否在 12 个月内拿到头部实验室订单</td><td>智能知识赌意愿会被逼出来（反蒸馏、出海禁运、真实能力差距）；多数中国数据商赌不动，继续做具身或出海</td><td>闸门一开，中国通用数据的天花板判断全部重估</td></tr>
+  </table></div>
+</section>
+
+<!-- 07 -->
+<section>
+  <div class="secno">07</div>
+  <h2>机会空隙（投资视角）</h2>
+  <div class="lede">空隙来自三种机制：价值创造与捕获的错位、两极之间的真空、拐点刚过而巨头被绑住手脚的窗口。每个空隙给可证伪的验证条件。</div>
+  <div class="gap"><div class="gt">空隙一：具身数据的质检评测基础设施 <span class="b b-below">水下</span></div>
+    <p>为什么存在：中国具身数据在爆发（训练场 64 座、数据在产），但"这批数据合不合格"没有第三方标准和工具——错位型空隙。三个独立证据指向它的价值：Handshake 真金白银收购 Cleanlab；Epoch 称扩产保质是第一大瓶颈；智元给自家开源数据集配了工业质检流水线（说明这是真实工序）。它天然是软件不是人力，毛利结构好于采集，且中立位不受本体厂商开源压价的冲击。</p>
+    <div class="gv">时间窗：具身数据标准化之前的 12 至 24 个月。验证条件：出现独立第三方质检／评测工具公司并拿到训练场或本体厂商付费订单，判断成立；若头部数据商（光轮等）先把质检内化成标准并对外输出，则窗口关闭。</div></div>
+  <div class="gap"><div class="gt">空隙二：中国版专家数据（观察仓） <span class="b b-below">水下</span></div>
+    <p>为什么存在：窗口型空隙，前提是中国实验室付费意愿被逼出来（真实能力差距＋蒸馏受限）。智能知识是现成的对赌者，机制（AI 面试引擎）与 Mercor 同构；整数智能的全球化路线是另一个解法——不等中国买方，直接卖给海外。</p>
+    <div class="gv">时间窗：随中美模型能力差距变化。验证条件：智能知识（或同类）12 个月内拿到中国头部实验室真金白银订单，判断成立；持续拿不到，海天瑞声 3.77 亿元的收入就是这条路在中国的天花板参照。</div></div>
+  <div class="gap"><div class="gt">空隙三：垂类真实过程数据管道 <span class="b b-below">水下</span></div>
+    <p>为什么存在：真空型空隙。美国已跑出清算收购、垂类管道、中间商三层分工；中国在医疗、金融、制造握有大量真实过程数据，但没有任何玩家做"合规化改造后卖给模型训练"这门生意。数据权属合规基础弱是原因也是护城河——先趟通合规路径的玩家会获得监管性先发优势。</p>
+    <div class="gv">时间窗：依赖数据要素政策落地节奏（国家数据局定调 2026 为数据要素价值释放年）。验证条件：出现首单"企业过程数据合规出售给模型公司"的公开交易，判断成立；若数据交易所模式垄断该环节，独立玩家窗口关闭。</div></div>
+</section>
+
+<!-- 08 -->
+<section>
+  <div class="secno">08</div>
+  <h2>值得去聊的对象</h2>
+  <div class="lede">从图上的空隙和水下格子里筛出来的具体建联对象，每个附上要验证什么。判级留给读者。</div>
+  <div class="grid">
+    <div class="pcard"><div class="ph"><span class="pn">智能知识（一面千识）</span><span class="b b-below">水下</span></div>
+      <div class="pd">为什么现在聊：中国版 Mercor 机制的第一个完整实现（AI 面试＋专家网络），种子到天使连续被五源、奇绩、锦秋、耀途下注，但媒体曝光只有融资通稿一篇——标准的水下状态。它还是"中国实验室付费意愿"这个总闸门的最佳观测点。</div>
+      <div class="pa">要验证：客户名单与订单结构（是实验室还是企业）；AI 面试的真实转化数据；创始团队背景（通稿未披露）。</div></div>
+    <div class="pcard"><div class="ph"><span class="pn">整数智能</span><span class="b b-below">水下</span></div>
+      <div class="pd">为什么现在聊：全球化交付是中国数据商绕开本土付费意愿问题的最直接路径，它是公开可见走这条路的少数玩家；RLHF 工具＋数学编程专家储备对上了海外当期采购品类。</div>
+      <div class="pa">要验证：海外收入占比与客户层级（前沿实验室还是二线买方）；工具平台与人力外包的收入结构。</div></div>
+    <div class="pcard"><div class="ph"><span class="pn">帕西尼（数据业务线）</span><span class="b b-above">水上</span></div>
+      <div class="pd">为什么现在聊：传感器公司长出数据生意是"新模态数据"的中国实证，三天前刚完成 10 亿元战略轮，正是了解其数据业务拆分逻辑的窗口。触觉之外，力控、嗅觉等模态是否复制同一路径，值得借它看清。</div>
+      <div class="pa">要验证：数据收入占总收入比例；买方是谁、是否复购；数据与传感器销售的绑定关系。</div></div>
+    <div class="pcard"><div class="ph"><span class="pn">训练场独立运营方</span><span class="b b-below">水下</span></div>
+      <div class="pd">为什么现在聊：64 座训练场的运营方大多没有公开信息，是这张图上最原始的水下猎场。重资产采集网络的单场经济模型（产能利用率、单小时成本、客户结构）决定这一层最终是好生意还是基建泡沫。</div>
+      <div class="pa">要验证：先建名单（从各地政府揭牌新闻与招标公告反查运营主体），再逐个看单场模型。</div></div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section>
+  <div class="secno">09</div>
+  <h2>我还没搞懂的</h2>
+  <div class="honest">
+    <ul>
+      <li><strong>中国头部实验室的外部数据采购预算</strong>：没有任何公开口径。它决定中国通用数据这条链的天花板，目前只能靠智能知识的订单进展间接观测。</li>
+      <li><strong>Handshake 收入</strong>：访谈口径（10 亿美元年化）与公开报道（约 3 亿美元 ARR）差一倍，未解决。</li>
+      <li><strong>Fleet 当前收入</strong>：1.5 亿美元年化仅有访谈口径，公开可查最新为 6000 万美元（2026-04）。</li>
+      <li><strong>具身数据小时数</strong>：行业总量约 50 万小时与光轮自报 150 万小时定义不同（真机遥操作 对 人类视频），两个口径都未独立核实。</li>
+      <li><strong>他山科技的触觉仿真合作</strong>：单一媒体源；它与其他触觉玩家（帕西尼等）的竞合关系未理清。</li>
+      <li><strong>星尘数据现状</strong>、<strong>智能知识的融资金额与团队</strong>：公开源不足。</li>
+      <li><strong>中国 RL 环境商业玩家为零</strong>：是真空白还是没曝光，需要现场验证——这一格的答案直接影响空隙判断。</li>
+      <li><strong>真实世界数据的合规判例</strong>：中美都还没有第一个判例，该细分最大的非商业风险悬而未决。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p><strong>信源与口径</strong>　核心框架参考拾象《无法蒸馏的美国市场》（海外独角兽，2026-08-04），其访谈口径无法交叉验证处均已标注。独立核查信源：</p>
+  <ul>
+    <li>海外收入与估值：The Information、Forbes、TechCrunch、Dealroom（Mercor，2026-07）；Sacra（Surge）；Frontier Ventures 与 HyperFRAME（Turing，2026-03/04）；TechCrunch（Handshake 收购 Cleanlab，2026-01；micro1，2025-09）；CNBC 等（Appen 与 Google，2024-01）</li>
+    <li>RL 环境定价与内部化：Epoch AI《An FAQ on Reinforcement Learning Environments》</li>
+    <li>真实世界数据：Forbes《AI's New Training Data: Your Old Work Slacks And Emails》（2026-04-16）</li>
+    <li>中国：海天瑞声 2025 年报与 2026 一季报；数据堂公开披露；光轮智能融资报道（2026-03/05）；帕西尼战略轮报道（2026-08-03）；群核科技 SpatialVerse 公开资料与 ECCV 2026 报道；国地中心与实训场样板点报道（2026-07-19）；智元 AgiBot World 开源公告（2026-04/06）；库帕思与达·高计划（WAIC 2026）；智能知识天使轮通稿（2026-06）；亿欧智库《2026 中国具身智能数据采集与数据产业发展展望》</li>
+  </ul>
+  <p style="margin-top:10px;">编制 2026-08-06。地图是活资产：品类轮换、头部融资、政策落地时增量更新对应图层，不重画。公司自报数字均标"自报未审计"；研报市场规模仅作参考。</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  const rows=[...document.querySelectorAll('#roster tbody tr')];
+  const btns=[...document.querySelectorAll('.fbtn')];
+  const q=document.getElementById('q'), cnt=document.getElementById('cnt');
+  let cur='all';
+  function apply(){
+    const kw=q.value.trim().toLowerCase();
+    let n=0;
+    rows.forEach(r=>{
+      const tags=r.getAttribute('data-tags');
+      const txt=r.textContent.toLowerCase();
+      const okF=(cur==='all')||tags.includes(cur);
+      const okQ=!kw||txt.includes(kw);
+      const show=okF&&okQ;
+      r.style.display=show?'':'none';
+      if(show)n++;
+    });
+    cnt.textContent=n+' 家';
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    cur=b.getAttribute('data-f');
+    apply();
+  }));
+  q.addEventListener('input',apply);
+  apply();
+})();
+</script>
+</body>
+</html>
