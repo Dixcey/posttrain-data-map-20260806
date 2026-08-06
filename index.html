@@ -81,6 +81,7 @@
   .fsearch{border:1px solid var(--line);padding:5px 12px;font-size:13.5px;min-width:170px;border-radius:3px;background:var(--card);color:var(--ink);}
   .fcount{font-size:13px;color:var(--ink2);margin-left:auto;}
   #roster td:first-child{font-weight:700;white-space:nowrap;}
+  #roster tr.grp td{background:#E9E3D4;color:#4A4436;font-weight:700;font-size:13px;letter-spacing:.12em;padding:7px 12px;}
   /* gaps */
   .gap{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent2);padding:18px 22px;margin:14px 0;}
   .gap .gt{font-weight:800;font-size:16.5px;margin-bottom:8px;}
@@ -393,58 +394,63 @@
     <span class="fcount" id="cnt"></span>
   </div>
   <div class="tscroll"><table id="roster">
-    <thead><tr><th>公司</th><th>地区</th><th>环节</th><th>状态</th><th>一句话</th><th>锚点</th></tr></thead>
+    <thead><tr><th>公司</th><th>地区</th><th>状态</th><th>环节</th><th>一句话</th><th>锚点</th></tr></thead>
     <tbody>
-      <tr data-tags="海外 专家数据 水上"><td>Surge AI</td><td>海外</td><td>专家数据</td><td><span class="b b-above">水上</span></td><td>自举盈利的隐形龙头</td><td>约 30 亿美元年化·约 250 亿美元估值</td></tr>
-      <tr data-tags="海外 专家数据 水上"><td>Mercor</td><td>海外</td><td>专家数据</td><td><span class="b b-above">水上</span></td><td>AI 面试起家，take rate 约 35%</td><td>20 亿美元毛口径·谈判约 200 亿美元</td></tr>
-      <tr data-tags="海外 专家数据 水上"><td>Scale AI</td><td>海外</td><td>专家数据</td><td><span class="b b-above">水上</span></td><td>Meta 持股 49% 后中立性失守</td><td>约 15 亿美元年化</td></tr>
-      <tr data-tags="海外 专家数据 水上"><td>Handshake AI</td><td>海外</td><td>专家数据</td><td><span class="b b-above">水上</span></td><td>收购 Cleanlab、Taro 补质检</td><td>收入口径分歧 3 至 10 亿美元</td></tr>
-      <tr data-tags="海外 专家数据 真实世界 水上"><td>Turing</td><td>海外</td><td>专家数据／真实世界</td><td><span class="b b-above">水上</span></td><td>收购企业代码库做语料，已盈利</td><td>ARR 超 3 亿美元·22 亿美元估值</td></tr>
-      <tr data-tags="海外 专家数据 水上"><td>micro1</td><td>海外</td><td>专家数据</td><td><span class="b b-above">水上</span></td><td>收入增速远超估值更新</td><td>3 亿美元年化·5 亿美元估值</td></tr>
-      <tr data-tags="海外 专家数据 水下"><td>AfterQuery</td><td>海外</td><td>专家数据</td><td><span class="b b-below">水下</span></td><td>近 10 万验证专业人士</td><td>3 亿美元估值</td></tr>
-      <tr data-tags="海外 RL环境 水上"><td>Fleet</td><td>海外</td><td>RL 环境</td><td><span class="b b-above">水上</span></td><td>半年 50 倍，服务 DeepMind 起家</td><td>6000 万美元年化·约 7.5 亿估值谈判</td></tr>
-      <tr data-tags="海外 RL环境 水下"><td>Mechanize</td><td>海外</td><td>RL 环境</td><td><span class="b b-below">水下</span></td><td>Epoch AI 出身，coding 研究型小团队</td><td>未披露</td></tr>
-      <tr data-tags="海外 RL环境 水下"><td>Matrices</td><td>海外</td><td>RL 环境</td><td><span class="b b-below">水下</span></td><td>computer use 环境口碑玩家</td><td>未披露</td></tr>
-      <tr data-tags="海外 RL环境 评测 水下"><td>Patronus</td><td>海外</td><td>RL 环境／评测</td><td><span class="b b-below">水下</span></td><td>金融医疗评测，程序化生成环境</td><td>未披露</td></tr>
-      <tr data-tags="海外 RL环境 水下"><td>Irregular</td><td>海外</td><td>RL 环境</td><td><span class="b b-below">水下</span></td><td>网络安全环境，零日漏洞是持续流</td><td>未披露</td></tr>
-      <tr data-tags="海外 RLaaS 水上"><td>Applied Compute</td><td>海外</td><td>RLaaS</td><td><span class="b b-above">水上</span></td><td>前 OpenAI 团队的品类旗手</td><td>13 亿美元估值谈判</td></tr>
-      <tr data-tags="海外 RLaaS 水下"><td>Trajectory</td><td>海外</td><td>RLaaS</td><td><span class="b b-below">水下</span></td><td>自助平台，客户含 Harvey、Clay</td><td>未披露</td></tr>
-      <tr data-tags="海外 工具层 水上"><td>Tinker（Thinking Machines）</td><td>海外</td><td>工具层</td><td><span class="b b-above">水上</span></td><td>分布式微调 API，潜在品类整合者</td><td>私有测试中</td></tr>
-      <tr data-tags="海外 工具层 水下"><td>Prime Intellect</td><td>海外</td><td>工具层</td><td><span class="b b-below">水下</span></td><td>后训练工具，算力与人才口碑</td><td>未披露</td></tr>
-      <tr data-tags="海外 真实世界 水下"><td>Sunset</td><td>海外</td><td>真实世界数据</td><td><span class="b b-below">水下</span></td><td>清盘公司数据买断转售</td><td>单笔数十万美元级</td></tr>
-      <tr data-tags="海外 真实世界 水下"><td>Protege ／ SF Data</td><td>海外</td><td>真实世界数据</td><td><span class="b b-below">水下</span></td><td>企业工作流数据加工</td><td>未披露</td></tr>
-      <tr data-tags="海外 专家数据"><td>Appen</td><td>海外</td><td>死亡档案</td><td><span class="b b-dead">已崩塌</span></td><td>上代龙头，单一客户断供后崩塌</td><td>2024-01 被 Google 终止</td></tr>
-      <tr data-tags="中国 专家数据 水上"><td>海天瑞声</td><td>中国</td><td>通用数据</td><td><span class="b b-above">水上</span></td><td>A 股训练数据代表</td><td>2025 收入 3.77 亿元＋59%</td></tr>
-      <tr data-tags="中国 专家数据 水上"><td>数据堂</td><td>中国</td><td>通用数据</td><td><span class="b b-above">水上</span></td><td>全栈数据服务，北交所推进中</td><td>新三板 831428</td></tr>
-      <tr data-tags="中国 专家数据 水上"><td>云测数据</td><td>中国</td><td>通用数据</td><td><span class="b b-above">水上</span></td><td>头部交付商之一</td><td>未披露</td></tr>
-      <tr data-tags="中国 专家数据 水下"><td>智能知识（一面千识）</td><td>中国</td><td>专家数据</td><td><span class="b b-below">水下</span></td><td>中国版 Mercor：AI 面试＋专家网络</td><td>天使锦秋、耀途（2026-06）</td></tr>
-      <tr data-tags="中国 专家数据 水下"><td>整数智能</td><td>中国</td><td>专家数据</td><td><span class="b b-below">水下</span></td><td>RLHF 工具＋专家资源，全球化交付</td><td>A 轮数千万元</td></tr>
-      <tr data-tags="中国 专家数据 水下"><td>曼孚科技</td><td>中国</td><td>通用数据</td><td><span class="b b-below">水下</span></td><td>多模态数据中台＋AutoLabeling</td><td>B 轮数千万元（2023-09）</td></tr>
-      <tr data-tags="中国 专家数据 水下"><td>标贝科技</td><td>中国</td><td>通用数据</td><td><span class="b b-below">水下</span></td><td>语音起家的多模态数据服务商</td><td>未核撑数</td></tr>
-      <tr data-tags="中国 专家数据 待核"><td>星尘数据</td><td>中国</td><td>通用数据</td><td><span class="b b-tbd">待核</span></td><td>现状未能从公开源确认</td><td>—</td></tr>
-      <tr data-tags="中国 专家数据 待核"><td>爱数智慧 ／ 景联文</td><td>中国</td><td>通用数据</td><td><span class="b b-tbd">待核</span></td><td>业内常提，公开信息不足</td><td>—</td></tr>
-      <tr data-tags="中国 专家数据 实验室"><td>OpenDataLab（浦数）</td><td>中国</td><td>开源语料</td><td><span class="b b-state">实验室</span></td><td>万卷系列语料，7700 余数据集</td><td>语料数据联盟指定平台</td></tr>
-      <tr data-tags="中国 专家数据 国家队"><td>上海数交所语料专区</td><td>中国</td><td>交易基础设施</td><td><span class="b b-state">国家队</span></td><td>语料挂牌交易，2026 转正式运营</td><td>2024 全所交易额超 40 亿元</td></tr>
-      <tr data-tags="中国 评测 水下"><td>SuperCLUE</td><td>中国</td><td>独立评测</td><td><span class="b b-below">水下</span></td><td>中文大模型独立基准（CLUE 系）</td><td>商业化路径不明</td></tr>
-      <tr data-tags="中国 工具层 水上"><td>清程极智</td><td>中国</td><td>工具层</td><td><span class="b b-above">水上</span></td><td>赤兔推理引擎＋AI Ping，卡位国产算力</td><td>新一轮超 1 亿元（2026）</td></tr>
-      <tr data-tags="中国 RLaaS 水上"><td>第四范式</td><td>中国</td><td>企业后训练</td><td><span class="b b-above">水上</span></td><td>最接近 RLaaS 位置的规模化承接方</td><td>港股 6682</td></tr>
-      <tr data-tags="中国 专家数据 国家队"><td>库帕思</td><td>中国</td><td>国家队语料</td><td><span class="b b-state">国家队</span></td><td>全国首家语料公司，达·高计划</td><td>上海联和信投牵头（2024-03）</td></tr>
-      <tr data-tags="中国 评测 实验室"><td>司南 OpenCompass</td><td>中国</td><td>评测</td><td><span class="b b-state">实验室</span></td><td>已扩具身等五域</td><td>开源</td></tr>
-      <tr data-tags="中国 评测 实验室"><td>FlagEval</td><td>中国</td><td>评测</td><td><span class="b b-state">实验室</span></td><td>智源评测体系</td><td>开源</td></tr>
-      <tr data-tags="中国 工具层 水上"><td>硅基流动</td><td>中国</td><td>工具层</td><td><span class="b b-above">水上</span></td><td>推理与微调平台</td><td>未核撑数</td></tr>
-      <tr data-tags="中国 工具层 水上"><td>无问芯穹</td><td>中国</td><td>工具层</td><td><span class="b b-above">水上</span></td><td>异构算力＋MaaS</td><td>融资超 7 亿元（2026-05）</td></tr>
-      <tr data-tags="中国 相邻 具身 水上"><td>光轮智能</td><td>中国</td><td>具身数据（相邻）</td><td><span class="b b-adj">相邻赛道</span></td><td>具身数据独角兽，占独立数据商融资约七成</td><td>估值超 20 亿美元</td></tr>
-      <tr data-tags="中国 相邻 具身 水下"><td>觅蜂科技</td><td>中国</td><td>具身数据（相邻）</td><td><span class="b b-adj">相邻赛道</span></td><td>智元生态数据供给商，目标千万小时产能</td><td>媒体口径（2026-07）</td></tr>
-      <tr data-tags="中国 相邻 具身 水上"><td>银河通用（银河星坊）</td><td>中国</td><td>具身数据（相邻）</td><td><span class="b b-adj">相邻赛道</span></td><td>本体自建数据基建 AstraSynth</td><td>媒体口径</td></tr>
-      <tr data-tags="中国 相邻 具身 水上"><td>星海图</td><td>中国</td><td>具身数据（相邻）</td><td><span class="b b-adj">相邻赛道</span></td><td>百万小时真实数据计划，与亦庄共建数据公司</td><td>2026 年启动（媒体）</td></tr>
-      <tr data-tags="中国 相邻 具身 水上"><td>仙工智能</td><td>中国</td><td>场景数据（相邻）</td><td><span class="b b-adj">相邻赛道</span></td><td>5 万台落地机器人的真实业务数据</td><td>2100 余家客户（媒体）</td></tr>
-      <tr data-tags="中国 相邻 具身 水下"><td>松应科技</td><td>中国</td><td>具身仿真（相邻）</td><td><span class="b b-adj">相邻赛道</span></td><td>ORCA 物理 AI 仿真，华为系团队</td><td>十个月三轮连融（至 2026-02）</td></tr>
-      <tr data-tags="中国 相邻 具身 水上"><td>群核科技（SpatialVerse）</td><td>中国</td><td>具身仿真（相邻）</td><td><span class="b b-adj">相邻赛道</span></td><td>空间智能训练平台</td><td>港股上市</td></tr>
-      <tr data-tags="中国 相邻 具身 水上"><td>帕西尼</td><td>中国</td><td>触觉数据（相邻）</td><td><span class="b b-adj">相邻赛道</span></td><td>传感器公司长出数据生意</td><td>累计融资 35 亿元</td></tr>
-      <tr data-tags="中国 相邻 具身 国家队"><td>国地中心（北京）</td><td>中国</td><td>数据工厂（相邻）</td><td><span class="b b-adj">相邻赛道</span></td><td>日产 10TB，数据集将开源</td><td>2026-07 实训场样板点</td></tr>
-      <tr data-tags="中国 相邻 具身 水上"><td>智元（AgiBot World）</td><td>中国</td><td>开源数据集（相邻）</td><td><span class="b b-adj">相邻赛道</span></td><td>本体厂商开源真机数据</td><td>2026-04 起分五期</td></tr>
-      <tr data-tags="中国 相邻 具身 水下"><td>数采训练场（64 座）</td><td>中国</td><td>采集网络（相邻）</td><td><span class="b b-adj">相邻赛道</span></td><td>运营方名单待挖，水下猎场</td><td>亿欧口径（2026-04）</td></tr>
-      <tr data-tags="中国 相邻 具身 待核"><td>他山科技</td><td>中国</td><td>触觉仿真（相邻）</td><td><span class="b b-tbd">待核</span></td><td>称 Isaac Sim 首家触觉仿真伙伴</td><td>单源待核</td></tr>
+      <tr class="grp"><td colspan="6">水下 · 阶段早且低曝光——这一组是猎场</td></tr>
+<tr data-tags="中国 专家数据 水下"><td>智能知识（一面千识）</td><td>中国</td><td><span class="b b-below">水下</span></td><td>专家数据</td><td>中国版 Mercor：AI 面试＋专家网络</td><td>天使锦秋、耀途（2026-06）</td></tr>
+<tr data-tags="中国 专家数据 水下"><td>整数智能</td><td>中国</td><td><span class="b b-below">水下</span></td><td>专家数据</td><td>RLHF 工具＋专家资源，全球化交付</td><td>A 轮数千万元</td></tr>
+<tr data-tags="中国 专家数据 水下"><td>曼孚科技</td><td>中国</td><td><span class="b b-below">水下</span></td><td>通用数据</td><td>多模态数据中台＋AutoLabeling</td><td>B 轮数千万元（2023-09）</td></tr>
+<tr data-tags="中国 专家数据 水下"><td>标贝科技</td><td>中国</td><td><span class="b b-below">水下</span></td><td>通用数据</td><td>语音起家的多模态数据服务商</td><td>未核撑数</td></tr>
+<tr data-tags="中国 评测 水下"><td>SuperCLUE</td><td>中国</td><td><span class="b b-below">水下</span></td><td>独立评测</td><td>中文大模型独立基准（CLUE 系）</td><td>商业化路径不明</td></tr>
+<tr data-tags="海外 专家数据 水下"><td>AfterQuery</td><td>海外</td><td><span class="b b-below">水下</span></td><td>专家数据</td><td>近 10 万验证专业人士</td><td>3 亿美元估值</td></tr>
+<tr data-tags="海外 RL环境 水下"><td>Mechanize</td><td>海外</td><td><span class="b b-below">水下</span></td><td>RL 环境</td><td>Epoch AI 出身，coding 研究型小团队</td><td>未披露</td></tr>
+<tr data-tags="海外 RL环境 水下"><td>Matrices</td><td>海外</td><td><span class="b b-below">水下</span></td><td>RL 环境</td><td>computer use 环境口碑玩家</td><td>未披露</td></tr>
+<tr data-tags="海外 RL环境 评测 水下"><td>Patronus</td><td>海外</td><td><span class="b b-below">水下</span></td><td>RL 环境／评测</td><td>金融医疗评测，程序化生成环境</td><td>未披露</td></tr>
+<tr data-tags="海外 RL环境 水下"><td>Irregular</td><td>海外</td><td><span class="b b-below">水下</span></td><td>RL 环境</td><td>网络安全环境，零日漏洞是持续流</td><td>未披露</td></tr>
+<tr data-tags="海外 RLaaS 水下"><td>Trajectory</td><td>海外</td><td><span class="b b-below">水下</span></td><td>RLaaS</td><td>自助平台，客户含 Harvey、Clay</td><td>未披露</td></tr>
+<tr data-tags="海外 工具层 水下"><td>Prime Intellect</td><td>海外</td><td><span class="b b-below">水下</span></td><td>工具层</td><td>后训练工具，算力与人才口碑</td><td>未披露</td></tr>
+<tr data-tags="海外 真实世界 水下"><td>Sunset</td><td>海外</td><td><span class="b b-below">水下</span></td><td>真实世界数据</td><td>清盘公司数据买断转售</td><td>单笔数十万美元级</td></tr>
+<tr data-tags="海外 真实世界 水下"><td>Protege ／ SF Data</td><td>海外</td><td><span class="b b-below">水下</span></td><td>真实世界数据</td><td>企业工作流数据加工</td><td>未披露</td></tr>
+      <tr class="grp"><td colspan="6">水上 · 高曝光或后期——这一组是估值参照系</td></tr>
+<tr data-tags="中国 专家数据 水上"><td>海天瑞声</td><td>中国</td><td><span class="b b-above">水上</span></td><td>通用数据</td><td>A 股训练数据代表</td><td>2025 收入 3.77 亿元＋59%</td></tr>
+<tr data-tags="中国 专家数据 水上"><td>数据堂</td><td>中国</td><td><span class="b b-above">水上</span></td><td>通用数据</td><td>全栈数据服务，北交所推进中</td><td>新三板 831428</td></tr>
+<tr data-tags="中国 专家数据 水上"><td>云测数据</td><td>中国</td><td><span class="b b-above">水上</span></td><td>通用数据</td><td>头部交付商之一</td><td>未披露</td></tr>
+<tr data-tags="中国 工具层 水上"><td>硅基流动</td><td>中国</td><td><span class="b b-above">水上</span></td><td>工具层</td><td>推理与微调平台</td><td>未核撑数</td></tr>
+<tr data-tags="中国 工具层 水上"><td>无问芯穹</td><td>中国</td><td><span class="b b-above">水上</span></td><td>工具层</td><td>异构算力＋MaaS</td><td>融资超 7 亿元（2026-05）</td></tr>
+<tr data-tags="中国 工具层 水上"><td>清程极智</td><td>中国</td><td><span class="b b-above">水上</span></td><td>工具层</td><td>赤兔推理引擎＋AI Ping，卡位国产算力</td><td>新一轮超 1 亿元（2026）</td></tr>
+<tr data-tags="中国 RLaaS 水上"><td>第四范式</td><td>中国</td><td><span class="b b-above">水上</span></td><td>企业后训练</td><td>最接近 RLaaS 位置的规模化承接方</td><td>港股 6682</td></tr>
+<tr data-tags="海外 专家数据 水上"><td>Surge AI</td><td>海外</td><td><span class="b b-above">水上</span></td><td>专家数据</td><td>自举盈利的隐形龙头</td><td>约 30 亿美元年化·约 250 亿美元估值</td></tr>
+<tr data-tags="海外 专家数据 水上"><td>Mercor</td><td>海外</td><td><span class="b b-above">水上</span></td><td>专家数据</td><td>AI 面试起家，take rate 约 35%</td><td>20 亿美元毛口径·谈判约 200 亿美元</td></tr>
+<tr data-tags="海外 专家数据 水上"><td>Scale AI</td><td>海外</td><td><span class="b b-above">水上</span></td><td>专家数据</td><td>Meta 持股 49% 后中立性失守</td><td>约 15 亿美元年化</td></tr>
+<tr data-tags="海外 专家数据 水上"><td>Handshake AI</td><td>海外</td><td><span class="b b-above">水上</span></td><td>专家数据</td><td>收购 Cleanlab、Taro 补质检</td><td>收入口径分歧 3 至 10 亿美元</td></tr>
+<tr data-tags="海外 专家数据 真实世界 水上"><td>Turing</td><td>海外</td><td><span class="b b-above">水上</span></td><td>专家数据／真实世界</td><td>收购企业代码库做语料，已盈利</td><td>ARR 超 3 亿美元·22 亿美元估值</td></tr>
+<tr data-tags="海外 专家数据 水上"><td>micro1</td><td>海外</td><td><span class="b b-above">水上</span></td><td>专家数据</td><td>收入增速远超估值更新</td><td>3 亿美元年化·5 亿美元估值</td></tr>
+<tr data-tags="海外 RL环境 水上"><td>Fleet</td><td>海外</td><td><span class="b b-above">水上</span></td><td>RL 环境</td><td>半年 50 倍，服务 DeepMind 起家</td><td>6000 万美元年化·约 7.5 亿估值谈判</td></tr>
+<tr data-tags="海外 RLaaS 水上"><td>Applied Compute</td><td>海外</td><td><span class="b b-above">水上</span></td><td>RLaaS</td><td>前 OpenAI 团队的品类旗手</td><td>13 亿美元估值谈判</td></tr>
+<tr data-tags="海外 工具层 水上"><td>Tinker（Thinking Machines）</td><td>海外</td><td><span class="b b-above">水上</span></td><td>工具层</td><td>分布式微调 API，潜在品类整合者</td><td>私有测试中</td></tr>
+      <tr class="grp"><td colspan="6">国家队与实验室 · 公共品与基础设施</td></tr>
+<tr data-tags="中国 专家数据 国家队"><td>库帕思</td><td>中国</td><td><span class="b b-state">国家队</span></td><td>国家队语料</td><td>全国首家语料公司，达·高计划</td><td>上海联和信投牵头（2024-03）</td></tr>
+<tr data-tags="中国 专家数据 国家队"><td>上海数交所语料专区</td><td>中国</td><td><span class="b b-state">国家队</span></td><td>交易基础设施</td><td>语料挂牌交易，2026 转正式运营</td><td>2024 全所交易额超 40 亿元</td></tr>
+<tr data-tags="中国 专家数据 实验室"><td>OpenDataLab（浦数）</td><td>中国</td><td><span class="b b-state">实验室</span></td><td>开源语料</td><td>万卷系列语料，7700 余数据集</td><td>语料数据联盟指定平台</td></tr>
+<tr data-tags="中国 评测 实验室"><td>司南 OpenCompass</td><td>中国</td><td><span class="b b-state">实验室</span></td><td>评测</td><td>已扩具身等五域</td><td>开源</td></tr>
+<tr data-tags="中国 评测 实验室"><td>FlagEval</td><td>中国</td><td><span class="b b-state">实验室</span></td><td>评测</td><td>智源评测体系</td><td>开源</td></tr>
+      <tr class="grp"><td colspan="6">相邻赛道 · 中国具身数据（对照，水下在前）</td></tr>
+<tr data-tags="中国 相邻 具身 水下"><td>觅蜂科技</td><td>中国</td><td><span class="b b-adj">相邻赛道</span></td><td>具身数据（相邻）</td><td>智元生态数据供给商，目标千万小时产能</td><td>媒体口径（2026-07）</td></tr>
+<tr data-tags="中国 相邻 具身 水下"><td>松应科技</td><td>中国</td><td><span class="b b-adj">相邻赛道</span></td><td>具身仿真（相邻）</td><td>ORCA 物理 AI 仿真，华为系团队</td><td>十个月三轮连融（至 2026-02）</td></tr>
+<tr data-tags="中国 相邻 具身 水下"><td>数采训练场（64 座）</td><td>中国</td><td><span class="b b-adj">相邻赛道</span></td><td>采集网络（相邻）</td><td>运营方名单待挖，水下猎场</td><td>亿欧口径（2026-04）</td></tr>
+<tr data-tags="中国 相邻 具身 待核"><td>他山科技</td><td>中国</td><td><span class="b b-tbd">待核</span></td><td>触觉仿真（相邻）</td><td>称 Isaac Sim 首家触觉仿真伙伴</td><td>单源待核</td></tr>
+<tr data-tags="中国 相邻 具身 水上"><td>光轮智能</td><td>中国</td><td><span class="b b-adj">相邻赛道</span></td><td>具身数据（相邻）</td><td>具身数据独角兽，占独立数据商融资约七成</td><td>估值超 20 亿美元</td></tr>
+<tr data-tags="中国 相邻 具身 水上"><td>银河通用（银河星坊）</td><td>中国</td><td><span class="b b-adj">相邻赛道</span></td><td>具身数据（相邻）</td><td>本体自建数据基建 AstraSynth</td><td>媒体口径</td></tr>
+<tr data-tags="中国 相邻 具身 水上"><td>星海图</td><td>中国</td><td><span class="b b-adj">相邻赛道</span></td><td>具身数据（相邻）</td><td>百万小时真实数据计划，与亦庄共建数据公司</td><td>2026 年启动（媒体）</td></tr>
+<tr data-tags="中国 相邻 具身 水上"><td>仙工智能</td><td>中国</td><td><span class="b b-adj">相邻赛道</span></td><td>场景数据（相邻）</td><td>5 万台落地机器人的真实业务数据</td><td>2100 余家客户（媒体）</td></tr>
+<tr data-tags="中国 相邻 具身 水上"><td>群核科技（SpatialVerse）</td><td>中国</td><td><span class="b b-adj">相邻赛道</span></td><td>具身仿真（相邻）</td><td>空间智能训练平台</td><td>港股上市</td></tr>
+<tr data-tags="中国 相邻 具身 水上"><td>帕西尼</td><td>中国</td><td><span class="b b-adj">相邻赛道</span></td><td>触觉数据（相邻）</td><td>传感器公司长出数据生意</td><td>累计融资 35 亿元</td></tr>
+<tr data-tags="中国 相邻 具身 国家队"><td>国地中心（北京）</td><td>中国</td><td><span class="b b-adj">相邻赛道</span></td><td>数据工厂（相邻）</td><td>日产 10TB，数据集将开源</td><td>2026-07 实训场样板点</td></tr>
+<tr data-tags="中国 相邻 具身 水上"><td>智元（AgiBot World）</td><td>中国</td><td><span class="b b-adj">相邻赛道</span></td><td>开源数据集（相邻）</td><td>本体厂商开源真机数据</td><td>2026-04 起分五期</td></tr>
+      <tr class="grp"><td colspan="6">待核与死亡档案</td></tr>
+<tr data-tags="中国 专家数据 待核"><td>星尘数据</td><td>中国</td><td><span class="b b-tbd">待核</span></td><td>通用数据</td><td>现状未能从公开源确认</td><td>—</td></tr>
+<tr data-tags="中国 专家数据 待核"><td>爱数智慧 ／ 景联文</td><td>中国</td><td><span class="b b-tbd">待核</span></td><td>通用数据</td><td>业内常提，公开信息不足</td><td>—</td></tr>
+<tr data-tags="海外 专家数据"><td>Appen</td><td>海外</td><td><span class="b b-dead">已崩塌</span></td><td>死亡档案</td><td>上代龙头，单一客户断供后崩塌</td><td>2024-01 被 Google 终止</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -457,12 +463,15 @@
 </div>
 <script>
 (function(){
-  const rows=[...document.querySelectorAll('#roster tbody tr')];
+  const rows=[...document.querySelectorAll('#roster tbody tr:not(.grp)')];
+  const grps=[...document.querySelectorAll('#roster tbody tr.grp')];
   const btns=[...document.querySelectorAll('.fbtn')];
   const q=document.getElementById('q'), cnt=document.getElementById('cnt');
   let cur='all';
   function apply(){
     const kw=q.value.trim().toLowerCase();
+    const showGrp=(cur==='all')&&!kw;
+    grps.forEach(g=>g.style.display=showGrp?'':'none');
     let n=0;
     rows.forEach(r=>{
       const tags=r.getAttribute('data-tags');
